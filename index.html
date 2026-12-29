@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日やれたこと</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>今日やれたこと</h1>
+
+    <!-- 入力欄と追加ボタン -->
+    <form id="form">
+      <input type="text" id="input" placeholder="例：30分散歩した" aria-label="今日やれたこと" autocomplete="off" required>
+      <button type="submit">追加</button>
+    </form>
+
+    <!-- 記録がここに並ぶ（中身は script.js が作る） -->
+    <ul id="list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
