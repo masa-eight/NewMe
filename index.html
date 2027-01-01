@@ -13,6 +13,12 @@
     <!-- 入力欄と追加ボタン -->
     <form id="form">
       <input type="text" id="input" placeholder="例：30分散歩した" aria-label="今日やれたこと" autocomplete="off" required>
+      <!-- 体重（空欄でもOK）。step="0.01" で小数点以下2桁まで -->
+      <label>
+        体重
+        <input type="number" id="weight" min="0.01" step="0.01" inputmode="decimal" placeholder="任意">
+        kg
+      </label>
       <button type="submit">追加</button>
     </form>
 

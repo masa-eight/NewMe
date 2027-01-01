@@ -17,15 +17,26 @@ h1 {
   font-size: 1.5rem;
 }
 
-/* 入力欄とボタンを横に並べる */
+/* 入力欄とボタンを並べる（入りきらなければ折り返す） */
 form {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-input {
-  flex: 1;
+/* やれたことの欄は1行まるごと使う */
+#input {
+  flex-basis: 100%;
   min-width: 0;
+}
+
+/* 体重の欄は短くする */
+#weight {
+  width: 6em;
+}
+
+input {
   padding: 10px;
   font-size: 1rem;
   border: 1px solid #bbb;
@@ -56,6 +67,12 @@ li {
   background: white;
   border-radius: 6px;
   overflow-wrap: anywhere;
+}
+
+/* 体重は右端に寄せる */
+.weight {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 /* 日付の見た目 */

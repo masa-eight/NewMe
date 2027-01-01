@@ -1,7 +1,8 @@
 // HTMLの部品を取り出す
 const form = document.getElementById("form");
 const input = document.getElementById("input");
-const list = document.getElementById("list");
+const weightInput = document.getElementById("weight");
+const list =document.getElementById("list");
 
 // ブラウザに保存するときの名前
 const STORAGE_KEY = "dekita-records";
@@ -32,6 +33,15 @@ function show() {
     text.textContent = record.text;
 
     item.append(date, text);
+
+    // 体重がある記録だけ、体重を表示する
+    if (record.weight) {
+      const weight = document.createElement("span");
+      weight.className = "weight";
+      weight.textContent = record.weight + "kg";
+      item.append(weight);
+    }
+
     list.append(item);
   }
 }
@@ -43,11 +53,13 @@ form.addEventListener("submit", (event) => {
   const text = input.value.trim(); // 前後の空白を取る
   if (text === "") return;
 
-  records.unshift({ date: today(), text: text }); // 先頭に追加
+  // 体重は空欄なら "" のまま保存する
+  records.unshift({ date: today(), text: text, weight: weightInput.value }); // 先頭に追加
   localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); // 保存
   show();
 
   input.value = "";
+  weightInput.value = "";
   input.focus();
 });
 
